@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MvcCreditApp.Data;
 using MvcCreditApp.Models;
@@ -39,6 +40,7 @@ namespace MvcCreditApp.Controllers
             var allCredits = db.Credits.ToList<Credit>();
             ViewBag.Credits = allCredits;
         }
+        [Authorize]
         [HttpGet]
         public ActionResult CreateBid()
         {
