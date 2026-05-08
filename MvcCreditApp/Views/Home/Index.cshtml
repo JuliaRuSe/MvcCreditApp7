@@ -1,6 +1,18 @@
 ﻿@{
     ViewData["Title"] = "Home Page";
 }
+<script>
+    function funBegin() {
+    alert("Start Work ajax");
+    }
+    function funSuccess(data) {
+    alert("Запрос выполнен, получено:\n"+data);
+    console.log(data);
+    }
+    function funComplete(request, status) {
+    alert("Статус запроса:\n"+status);
+    }
+</script>
 
 <div class="text-center">
     <h1 class="display-4">Welcome</h1>
@@ -24,7 +36,10 @@
     <h5>Просмотр заявителей по кредиту</h5>
 </div>
 <div id="results">
-    <form data-ajax="true" data-ajax-url="/Home/BidSearch" data-ajax-update="#results" data-ajax-mode="under">
+    <form data-ajax="true" 
+        data-ajax-url="/Home/BidSearch" 
+        data-ajax-update="#results" 
+        data-ajax-mode="under">
         <input type="text" name="Name" />
         <input type="submit" value="Поиск" />
     </form>
